@@ -26,6 +26,7 @@ import {
     gujaratCities, soilTypes, previousCrops, fertilizersUsed,
     waterHardnessOptions, livestockOptions, resourcesOptions, rainfallOptions
 } from '@/lib/data';
+import { useLanguage } from '@/context/LanguageContext';
 
 const formSchema = z.object({
     city: z.string().min(1, "City is required."),
@@ -45,6 +46,7 @@ type CropRecommendationFormProps = {
 };
 
 export default function CropRecommendationForm({ onSubmit, isLoading }: CropRecommendationFormProps) {
+    const { t } = useLanguage();
     const form = useForm<z.infer<typeof formSchema>>({
         resolver: zodResolver(formSchema),
         defaultValues: {
@@ -71,8 +73,8 @@ export default function CropRecommendationForm({ onSubmit, isLoading }: CropReco
     return (
         <Card>
             <CardHeader>
-                <CardTitle className="font-headline">Crop Recommendation AI</CardTitle>
-                <CardDescription>Tell us about your farm to get a crop recommendation.</CardDescription>
+                <CardTitle className="font-headline">{t('crop_recommendation_ai')}</CardTitle>
+                <CardDescription>{t('tell_us_about_farm')}</CardDescription>
             </CardHeader>
             <CardContent>
                 <Form {...form}>
@@ -82,10 +84,10 @@ export default function CropRecommendationForm({ onSubmit, isLoading }: CropReco
                             name="city"
                             render={({ field }) => (
                                 <FormItem>
-                                    <FormLabel>City</FormLabel>
+                                    <FormLabel>{t('city')}</FormLabel>
                                     <Select onValueChange={field.onChange} defaultValue={field.value}>
                                         <FormControl>
-                                            <SelectTrigger><SelectValue placeholder="Select your city" /></SelectTrigger>
+                                            <SelectTrigger><SelectValue placeholder={t('select_your_city')} /></SelectTrigger>
                                         </FormControl>
                                         <SelectContent>
                                             {gujaratCities.map(city => <SelectItem key={city} value={city}>{city}</SelectItem>)}
@@ -100,10 +102,10 @@ export default function CropRecommendationForm({ onSubmit, isLoading }: CropReco
                             name="soilType"
                             render={({ field }) => (
                                 <FormItem>
-                                    <FormLabel>Soil Type</FormLabel>
+                                    <FormLabel>{t('soil_type')}</FormLabel>
                                     <Select onValueChange={field.onChange} defaultValue={field.value}>
                                         <FormControl>
-                                            <SelectTrigger><SelectValue placeholder="Select soil type" /></SelectTrigger>
+                                            <SelectTrigger><SelectValue placeholder={t('select_soil_type')} /></SelectTrigger>
                                         </FormControl>
                                         <SelectContent>
                                             {soilTypes.map(type => <SelectItem key={type} value={type}>{type}</SelectItem>)}
@@ -119,7 +121,7 @@ export default function CropRecommendationForm({ onSubmit, isLoading }: CropReco
                                 name="previousCrop"
                                 render={({ field }) => (
                                     <FormItem>
-                                        <FormLabel>Previous Crop</FormLabel>
+                                        <FormLabel>{t('previous_crop')}</FormLabel>
                                         <Select onValueChange={field.onChange} defaultValue={field.value}>
                                             <FormControl>
                                                 <SelectTrigger><SelectValue placeholder="e.g., Cotton" /></SelectTrigger>
@@ -137,7 +139,7 @@ export default function CropRecommendationForm({ onSubmit, isLoading }: CropReco
                                 name="fertilizerUsed"
                                 render={({ field }) => (
                                     <FormItem>
-                                        <FormLabel>Fertilizer Used</FormLabel>
+                                        <FormLabel>{t('fertilizer_used')}</FormLabel>
                                         <Select onValueChange={field.onChange} defaultValue={field.value}>
                                             <FormControl>
                                                 <SelectTrigger><SelectValue placeholder="e.g., Urea" /></SelectTrigger>
@@ -157,7 +159,7 @@ export default function CropRecommendationForm({ onSubmit, isLoading }: CropReco
                             name="temperature"
                             render={({ field }) => (
                                 <FormItem>
-                                    <FormLabel>Average Temperature (°C)</FormLabel>
+                                    <FormLabel>{t('average_temperature')} (°C)</FormLabel>
                                     <FormControl>
                                         <Input type="number" placeholder="e.g., 28" {...field} />
                                     </FormControl>
@@ -172,10 +174,10 @@ export default function CropRecommendationForm({ onSubmit, isLoading }: CropReco
                                 name="waterHardness"
                                 render={({ field }) => (
                                     <FormItem>
-                                        <FormLabel>Water Hardness</FormLabel>
+                                        <FormLabel>{t('water_hardness')}</FormLabel>
                                         <Select onValueChange={field.onChange} defaultValue={field.value}>
                                             <FormControl>
-                                                <SelectTrigger><SelectValue placeholder="Select..." /></SelectTrigger>
+                                                <SelectTrigger><SelectValue placeholder={t('select')} /></SelectTrigger>
                                             </FormControl>
                                             <SelectContent>
                                                 {waterHardnessOptions.map(o => <SelectItem key={o} value={o}>{o}</SelectItem>)}
@@ -190,13 +192,13 @@ export default function CropRecommendationForm({ onSubmit, isLoading }: CropReco
                                 name="rainfall"
                                 render={({ field }) => (
                                     <FormItem>
-                                        <FormLabel>Rainfall</FormLabel>
+                                        <FormLabel>{t('rainfall')}</FormLabel>
                                         <Select onValueChange={field.onChange} defaultValue={field.value}>
                                             <FormControl>
-                                                <SelectTrigger><SelectValue placeholder="Select rainfall level" /></SelectTrigger>
+                                                <SelectTrigger><SelectValue placeholder={t('select_rainfall_level')} /></SelectTrigger>
                                             </FormControl>
                                             <SelectContent>
-                                                {rainfallOptions.map(o => <SelectItem key={o.value} value={o.value}>{o.label}</SelectItem>)}
+                                                {rainfallOptions.map(o => <SelectItem key={o.value} value={o.value}>{t(o.label.toLowerCase())}</SelectItem>)}
                                             </SelectContent>
                                         </Select>
                                         <FormMessage />
@@ -211,7 +213,7 @@ export default function CropRecommendationForm({ onSubmit, isLoading }: CropReco
                                 name="livestock"
                                 render={({ field }) => (
                                     <FormItem>
-                                        <FormLabel>Livestock</FormLabel>
+                                        <FormLabel>{t('livestock')}</FormLabel>
                                         <Select onValueChange={field.onChange} defaultValue={field.value}>
                                             <FormControl>
                                                 <SelectTrigger><SelectValue placeholder="e.g., Cattle" /></SelectTrigger>
@@ -229,7 +231,7 @@ export default function CropRecommendationForm({ onSubmit, isLoading }: CropReco
                                 name="resources"
                                 render={({ field }) => (
                                     <FormItem>
-                                        <FormLabel>Resources</FormLabel>
+                                        <FormLabel>{t('resources')}</FormLabel>
                                         <Select onValueChange={field.onChange} defaultValue={field.value}>
                                             <FormControl>
                                                 <SelectTrigger><SelectValue placeholder="e.g., Tractor" /></SelectTrigger>
@@ -250,7 +252,7 @@ export default function CropRecommendationForm({ onSubmit, isLoading }: CropReco
                             ) : (
                                 <>
                                     <Sparkles className="mr-2 h-4 w-4" />
-                                    Get Recommendation
+                                    {t('get_recommendation')}
                                 </>
                             )}
                         </Button>

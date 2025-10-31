@@ -4,6 +4,7 @@ import { useState, useEffect } from 'react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Sun, Cloud, CloudRain, CloudSun } from 'lucide-react';
 import { Skeleton } from '../ui/skeleton';
+import { useLanguage } from '@/context/LanguageContext';
 
 const weatherIcons = {
     'Sunny': Sun,
@@ -15,6 +16,7 @@ const weatherIcons = {
 type WeatherType = keyof typeof weatherIcons;
 
 export default function WeatherWidget() {
+    const { t } = useLanguage();
     const [temp, setTemp] = useState<number | null>(null);
     const [weather, setWeather] = useState<WeatherType | null>(null);
     const [isMounted, setIsMounted] = useState(false);
@@ -37,7 +39,7 @@ export default function WeatherWidget() {
         return (
             <Card>
                 <CardHeader>
-                    <CardTitle>Current Weather</CardTitle>
+                    <CardTitle>{t('current_weather')}</CardTitle>
                 </CardHeader>
                 <CardContent className="flex items-center justify-between">
                     <div className="flex items-center gap-4">
@@ -57,7 +59,7 @@ export default function WeatherWidget() {
     return (
         <Card>
             <CardHeader>
-                <CardTitle>Current Weather</CardTitle>
+                <CardTitle>{t('current_weather')}</CardTitle>
             </CardHeader>
             <CardContent className="flex items-center justify-between">
                 {temp !== null && weather !== null && WeatherIcon ? (
@@ -65,7 +67,7 @@ export default function WeatherWidget() {
                         <WeatherIcon className="h-12 w-12 text-yellow-400" />
                         <div>
                             <p className="text-4xl font-bold">{temp}°C</p>
-                            <p className="text-muted-foreground">{weather}</p>
+                            <p className="text-muted-foreground">{t(weather.toLowerCase().replace(' ', '_'))}</p>
                         </div>
                     </div>
                 ) : (

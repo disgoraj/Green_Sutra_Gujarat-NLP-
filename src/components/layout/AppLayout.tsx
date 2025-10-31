@@ -18,10 +18,12 @@ import {
 import { Logo } from '@/components/icons/Logo';
 import Header from './Header';
 import Chatbot from '../dashboard/Chatbot';
+import { useLanguage } from '@/context/LanguageContext';
 
 export default function AppLayout({ children }: { children: React.ReactNode }) {
     const pathname = usePathname();
     const [isSidebarOpen, setSidebarOpen] = useState(true);
+    const { t } = useLanguage();
     
     return (
         <SidebarProvider open={isSidebarOpen} onOpenChange={setSidebarOpen}>
@@ -39,11 +41,11 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                                 href="/"
                                 isActive={pathname === '/'}
                                 asChild
-                                tooltip={{ children: 'Dashboard' }}
+                                tooltip={{ children: t('dashboard') }}
                             >
                                 <Link href="/">
                                     <Home />
-                                    <span>Dashboard</span>
+                                    <span>{t('dashboard')}</span>
                                 </Link>
                             </SidebarMenuButton>
                         </SidebarMenuItem>

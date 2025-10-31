@@ -2,18 +2,20 @@ import type { CropRecommendationOutput } from '@/ai/flows/crop-recommendation-en
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { Droplets, FlaskConical, ShieldCheck, HandCoins, Bug, CheckCircle } from 'lucide-react';
+import { useLanguage } from '@/context/LanguageContext';
 
 type RecommendationResultProps = {
     result: CropRecommendationOutput;
 };
 
 export default function RecommendationResult({ result }: RecommendationResultProps) {
+    const { t } = useLanguage();
     return (
         <Card className="shadow-lg animate-in fade-in-50">
             <CardHeader>
                 <div className="flex justify-between items-start">
                     <div>
-                        <CardDescription>Our Recommendation</CardDescription>
+                        <CardDescription>{t('our_recommendation')}</CardDescription>
                         <CardTitle className="font-headline text-3xl text-primary">{result.recommendedCrop}</CardTitle>
                     </div>
                     <Badge variant="secondary" className="bg-accent/50 text-accent-foreground">{result.predictedDisease}</Badge>
@@ -23,21 +25,21 @@ export default function RecommendationResult({ result }: RecommendationResultPro
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                     <InfoCard
                         icon={Droplets}
-                        title="Water Needed"
+                        title={t('water_needed')}
                         value={result.waterNeeded}
-                        description="Liters per hectare"
+                        description={t('liters_per_hectare')}
                     />
                     <InfoCard
                         icon={FlaskConical}
-                        title="Fertilizer"
+                        title={t('fertilizer')}
                         value={result.fertilizerRecommendation}
-                        description="Recommended type"
+                        description={t('recommended_type')}
                     />
                 </div>
-                <TitledInfoSection icon={ShieldCheck} title="Crop Protection Tips" content={result.cropProtectionTips} />
-                <TitledInfoSection icon={HandCoins} title="Limited Resources Tips" content={result.limitedResourcesTips} />
-                <TitledInfoSection icon={Bug} title="Predicted Disease" content={result.predictedDisease} />
-                <TitledInfoSection icon={CheckCircle} title="Disease Prevention Tips" content={result.diseasePreventionTips} />
+                <TitledInfoSection icon={ShieldCheck} title={t('crop_protection_tips')} content={result.cropProtectionTips} />
+                <TitledInfoSection icon={HandCoins} title={t('limited_resources_tips')} content={result.limitedResourcesTips} />
+                <TitledInfoSection icon={Bug} title={t('predicted_disease')} content={result.predictedDisease} />
+                <TitledInfoSection icon={CheckCircle} title={t('disease_prevention_tips')} content={result.diseasePreventionTips} />
             </CardContent>
         </Card>
     );

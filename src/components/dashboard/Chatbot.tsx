@@ -19,6 +19,7 @@ import { getChatbotResponseAction } from '@/app/actions';
 import { languages } from '@/lib/data';
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from '../ui/select';
 import { cn } from '@/lib/utils';
+import { useLanguage } from '@/context/LanguageContext';
 
 type Message = {
     id: string;
@@ -29,7 +30,7 @@ type Message = {
 export default function Chatbot() {
     const [messages, setMessages] = useState<Message[]>([]);
     const [input, setInput] = useState('');
-    const [language, setLanguage] = useState('en');
+    const { language, setLanguage, t } = useLanguage();
     const [isLoading, setIsLoading] = useState(false);
     const [isOpen, setIsOpen] = useState(false);
     const scrollAreaRef = useRef<HTMLDivElement>(null);
@@ -75,14 +76,14 @@ export default function Chatbot() {
                 </SheetTrigger>
                 <SheetContent className="flex flex-col">
                     <SheetHeader>
-                        <SheetTitle>Krishi Sahayak Chat</SheetTitle>
-                        <SheetDescription>Ask me anything about farming! I can speak your language.</SheetDescription>
+                        <SheetTitle>{t('chatbot_title')}</SheetTitle>
+                        <SheetDescription>{t('chatbot_description')}</SheetDescription>
                     </SheetHeader>
                     <div className="flex items-center gap-2 p-2 border-b">
                          <Languages className="h-5 w-5 text-muted-foreground" />
                          <Select value={language} onValueChange={setLanguage}>
                             <SelectTrigger className="w-full">
-                                <SelectValue placeholder="Select Language" />
+                                <SelectValue placeholder={t('select_language')} />
                             </SelectTrigger>
                             <SelectContent>
                                 {languages.map(lang => (
@@ -95,7 +96,7 @@ export default function Chatbot() {
                         <div className="space-y-4 pr-4">
                             {messages.length === 0 && (
                                 <div className="text-center text-muted-foreground p-8">
-                                    <p>Start the conversation by asking a question.</p>
+                                    <p>{t('chatbot_start_conversation')}</p>
                                 </div>
                             )}
                             {messages.map((message) => (
@@ -135,7 +136,7 @@ export default function Chatbot() {
                                     </Avatar>
                                     <div className="bg-muted rounded-lg px-4 py-2 flex items-center gap-2">
                                         <Loader2 className="h-4 w-4 animate-spin" />
-                                        <span>Thinking...</span>
+                                        <span>{t('thinking')}...</span>
                                     </div>
                                 </div>
                             )}
@@ -149,7 +150,7 @@ export default function Chatbot() {
                             <Input
                                 value={input}
                                 onChange={(e) => setInput(e.target.value)}
-                                placeholder="Type your question..."
+                                placeholder={t('type_your_question')}
                                 disabled={isLoading}
                                 onKeyDown={(e) => { if (e.key === 'Enter') { e.preventDefault(); handleSend(); }}}
                             />

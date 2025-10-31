@@ -10,11 +10,13 @@ import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '../ui
 import { Skeleton } from '../ui/skeleton';
 import { Sprout } from 'lucide-react';
 import WeatherWidget from './WeatherWidget';
+import { useLanguage } from '@/context/LanguageContext';
 
 export default function DashboardPage() {
     const [recommendation, setRecommendation] = useState<CropRecommendationOutput | null>(null);
     const [isLoading, setIsLoading] = useState(false);
     const { toast } = useToast();
+    const { t } = useLanguage();
 
     const handleFormSubmit = async (formData: FormData) => {
         setIsLoading(true);
@@ -88,11 +90,12 @@ function LoadingState() {
 }
 
 function EmptyState() {
+    const { t } = useLanguage();
     return (
         <Card className="flex flex-col items-center justify-center min-h-[400px] text-center p-6 border-dashed">
             <CardHeader>
-                <CardTitle>Get Your Crop Recommendation</CardTitle>
-                <CardDescription>Fill out the form on the left to get an AI-powered crop recommendation.</CardDescription>
+                <CardTitle>{t('get_your_crop_recommendation')}</CardTitle>
+                <CardDescription>{t('fill_out_form_prompt')}</CardDescription>
             </CardHeader>
             <CardContent>
                 <Sprout className="h-24 w-24 text-muted-foreground" />
