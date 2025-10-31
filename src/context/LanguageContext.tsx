@@ -1,3 +1,4 @@
+
 "use client";
 
 import React, { createContext, useState, useContext, useEffect, useCallback } from 'react';
@@ -29,6 +30,8 @@ export const LanguageProvider = ({ children }: { children: React.ReactNode }) =>
   };
 
   const t = useCallback((key: string): string => {
+    // During hydration, language is 'en', so it will match the server.
+    // After hydration, it will re-render if the language changes.
     return translations[language]?.[key] || key;
   }, [language]);
 
