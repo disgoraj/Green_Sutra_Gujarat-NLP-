@@ -17,14 +17,21 @@ type WeatherType = keyof typeof weatherIcons;
 export default function WeatherWidget() {
     const [temp, setTemp] = useState<number | null>(null);
     const [weather, setWeather] = useState<WeatherType | null>(null);
+    const [isMounted, setIsMounted] = useState(false);
 
     useEffect(() => {
-        // Mock weather data as we don't have a real API.
-        // This will run only on the client to avoid hydration errors.
-        setTemp(Math.floor(Math.random() * 15) + 20); // Random temp between 20 and 35
-        const weathers: WeatherType[] = ['Sunny', 'Partly Cloudy', 'Cloudy', 'Rainy'];
-        setWeather(weathers[Math.floor(Math.random() * weathers.length)]);
+        setIsMounted(true);
     }, []);
+
+    useEffect(() => {
+        if (isMounted) {
+            // Mock weather data as we don't have a real API.
+            // This will run only on the client to avoid hydration errors.
+            setTemp(Math.floor(Math.random() * 15) + 20); // Random temp between 20 and 35
+            const weathers: WeatherType[] = ['Sunny', 'Partly Cloudy', 'Cloudy', 'Rainy'];
+            setWeather(weathers[Math.floor(Math.random() * weathers.length)]);
+        }
+    }, [isMounted]);
 
     const WeatherIcon = weather ? weatherIcons[weather] : Sun;
 
