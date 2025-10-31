@@ -5,7 +5,7 @@ import AppLayout from '@/components/layout/AppLayout';
 import { LanguageProvider } from '@/context/LanguageContext';
 
 export const metadata: Metadata = {
-  title: 'Krishi Sahayak',
+  title: 'Green Sutra',
   description: 'AI-based farming assistance for farmers in Gujarat.',
 };
 

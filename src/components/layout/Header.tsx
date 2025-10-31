@@ -10,7 +10,7 @@ export default function Header() {
         <SidebarTrigger className="md:hidden" />
         <Link href="/" className="flex items-center gap-2 font-semibold md:hidden">
           <Logo className="h-6 w-6 text-primary" />
-          <span className="font-headline text-lg">Krishi Sahayak</span>
+          <span className="font-headline text-lg">Green Sutra</span>
         </Link>
       </div>
       <div className="ml-auto">

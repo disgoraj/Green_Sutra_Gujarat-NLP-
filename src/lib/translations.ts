@@ -1,6 +1,6 @@
 const translations = {
   en: {
-    welcome_title: 'Welcome to Krishi Sahayak',
+    welcome_title: 'Welcome to Green Sutra',
     welcome_subtitle: 'Your AI-powered guide to smarter farming in Gujarat.',
     dashboard: 'Dashboard',
     crop_recommendation_ai: 'Crop Recommendation AI',
@@ -39,7 +39,7 @@ const translations = {
     limited_resources_tips: 'Limited Resources Tips',
     predicted_disease: 'Predicted Disease',
     disease_prevention_tips: 'Disease Prevention Tips',
-    chatbot_title: 'Krishi Sahayak Chat',
+    chatbot_title: 'Green Sutra Chat',
     chatbot_description: "Ask me anything about farming! I can speak your language.",
     select_language: 'Select Language',
     chatbot_start_conversation: 'Start the conversation by asking a question.',
@@ -101,11 +101,11 @@ const translations = {
     drip_irrigation: 'Drip Irrigation',
     manual_tools: 'Manual Tools',
     sprayer: 'Sprayer',
-    tractor: 'Tractor',
+tractor: 'Tractor',
     tubewell_pump: 'TubeWell Pump'
   },
   gu: {
-    welcome_title: 'કૃષિ સહાયકમાં આપનું સ્વાગત છે',
+    welcome_title: 'ગ્રીન સૂત્રમાં આપનું સ્વાગત છે',
     welcome_subtitle: 'ગુજરાતમાં સ્માર્ટ ખેતી માટે તમારું AI-સંચાલિત માર્ગદર્શક.',
     dashboard: 'ડેશબોર્ડ',
     crop_recommendation_ai: 'પાકની ભલામણ AI',
@@ -144,7 +144,7 @@ const translations = {
     limited_resources_tips: 'મર્યાદિત સંસાધનો માટેની ટિપ્સ',
     predicted_disease: 'સંભવિત રોગ',
     disease_prevention_tips: 'રોગ નિવારણ ટિપ્સ',
-    chatbot_title: 'કૃષि સહાયક ચેટ',
+    chatbot_title: 'ગ્રીન સૂત્ર ચેટ',
     chatbot_description: "મને ખેતી વિશે કંઈ પણ પૂછો! હું તમારી ભાષા બોલી શકું છું.",
     select_language: 'ભાષા પસંદ કરો',
     chatbot_start_conversation: 'પ્રશ્ન પૂછીને વાતચીત શરૂ કરો.',

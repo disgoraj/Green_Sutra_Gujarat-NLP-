@@ -31,7 +31,7 @@ export default function AppLayout({ children }: { children: React.ReactNode }) {
                 <SidebarHeader>
                     <Link href="/" className="flex items-center gap-2 font-semibold">
                         <Logo className="h-7 w-7 text-primary" />
-                        <span className="font-headline text-xl">Krishi Sahayak</span>
+                        <span className="font-headline text-xl">Green Sutra</span>
                     </Link>
                 </SidebarHeader>
                 <SidebarContent>
