@@ -90,7 +90,7 @@ export default function CropRecommendationForm({ onSubmit, isLoading }: CropReco
                                             <SelectTrigger><SelectValue placeholder={t('select_your_city')} /></SelectTrigger>
                                         </FormControl>
                                         <SelectContent>
-                                            {gujaratCities.map(city => <SelectItem key={city} value={city}>{city}</SelectItem>)}
+                                            {gujaratCities.map(city => <SelectItem key={city.value} value={city.value}>{t(city.label)}</SelectItem>)}
                                         </SelectContent>
                                     </Select>
                                     <FormMessage />
@@ -108,7 +108,7 @@ export default function CropRecommendationForm({ onSubmit, isLoading }: CropReco
                                             <SelectTrigger><SelectValue placeholder={t('select_soil_type')} /></SelectTrigger>
                                         </FormControl>
                                         <SelectContent>
-                                            {soilTypes.map(type => <SelectItem key={type} value={type}>{type}</SelectItem>)}
+                                            {soilTypes.map(type => <SelectItem key={type.value} value={type.value}>{t(type.label)}</SelectItem>)}
                                         </SelectContent>
                                     </Select>
                                     <FormMessage />
@@ -124,10 +124,10 @@ export default function CropRecommendationForm({ onSubmit, isLoading }: CropReco
                                         <FormLabel>{t('previous_crop')}</FormLabel>
                                         <Select onValueChange={field.onChange} defaultValue={field.value}>
                                             <FormControl>
-                                                <SelectTrigger><SelectValue placeholder="e.g., Cotton" /></SelectTrigger>
+                                                <SelectTrigger><SelectValue placeholder={t('select')} /></SelectTrigger>
                                             </FormControl>
                                             <SelectContent>
-                                                {previousCrops.map(crop => <SelectItem key={crop} value={crop}>{crop}</SelectItem>)}
+                                                {previousCrops.map(crop => <SelectItem key={crop.value} value={crop.value}>{t(crop.label)}</SelectItem>)}
                                             </SelectContent>
                                         </Select>
                                         <FormMessage />
@@ -142,10 +142,10 @@ export default function CropRecommendationForm({ onSubmit, isLoading }: CropReco
                                         <FormLabel>{t('fertilizer_used')}</FormLabel>
                                         <Select onValueChange={field.onChange} defaultValue={field.value}>
                                             <FormControl>
-                                                <SelectTrigger><SelectValue placeholder="e.g., Urea" /></SelectTrigger>
+                                                <SelectTrigger><SelectValue placeholder={t('select')} /></SelectTrigger>
                                             </FormControl>
                                             <SelectContent>
-                                                {fertilizersUsed.map(f => <SelectItem key={f} value={f}>{f}</SelectItem>)}
+                                                {fertilizersUsed.map(f => <SelectItem key={f.value} value={f.value}>{t(f.label)}</SelectItem>)}
                                             </SelectContent>
                                         </Select>
                                         <FormMessage />
@@ -180,7 +180,7 @@ export default function CropRecommendationForm({ onSubmit, isLoading }: CropReco
                                                 <SelectTrigger><SelectValue placeholder={t('select')} /></SelectTrigger>
                                             </FormControl>
                                             <SelectContent>
-                                                {waterHardnessOptions.map(o => <SelectItem key={o} value={o}>{o}</SelectItem>)}
+                                                {waterHardnessOptions.map(o => <SelectItem key={o.value} value={o.value}>{t(o.label)}</SelectItem>)}
                                             </SelectContent>
                                         </Select>
                                         <FormMessage />
@@ -216,10 +216,10 @@ export default function CropRecommendationForm({ onSubmit, isLoading }: CropReco
                                         <FormLabel>{t('livestock')}</FormLabel>
                                         <Select onValueChange={field.onChange} defaultValue={field.value}>
                                             <FormControl>
-                                                <SelectTrigger><SelectValue placeholder="e.g., Cattle" /></SelectTrigger>
+                                                <SelectTrigger><SelectValue placeholder={t('select')} /></SelectTrigger>
                                             </FormControl>
                                             <SelectContent>
-                                                {livestockOptions.map(o => <SelectItem key={o} value={o}>{o}</SelectItem>)}
+                                                {livestockOptions.map(o => <SelectItem key={o.value} value={o.value}>{t(o.label)}</SelectItem>)}
                                             </SelectContent>
                                         </Select>
                                         <FormMessage />
@@ -234,10 +234,10 @@ export default function CropRecommendationForm({ onSubmit, isLoading }: CropReco
                                         <FormLabel>{t('resources')}</FormLabel>
                                         <Select onValueChange={field.onChange} defaultValue={field.value}>
                                             <FormControl>
-                                                <SelectTrigger><SelectValue placeholder="e.g., Tractor" /></SelectTrigger>
+                                                <SelectTrigger><SelectValue placeholder={t('select')} /></SelectTrigger>
                                             </FormControl>
                                             <SelectContent>
-                                                {resourcesOptions.map(o => <SelectItem key={o} value={o}>{o}</SelectItem>)}
+                                                {resourcesOptions.map(o => <SelectItem key={o.value} value={o.value}>{t(o.label)}</SelectItem>)}
                                             </SelectContent>
                                         </Select>
                                         <FormMessage />
