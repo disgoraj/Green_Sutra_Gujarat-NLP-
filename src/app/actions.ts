@@ -14,6 +14,7 @@ const cropRecommendationSchema = z.object({
     resources: z.string().min(1, "Resources are required."),
     temperature: z.coerce.number().min(-50).max(60, "Enter a realistic temperature."),
     rainfall: z.string().min(1, "Rainfall is required."),
+    language: z.string().min(1, "Language is required."),
 });
 
 export async function getCropRecommendationAction(formData: FormData) {

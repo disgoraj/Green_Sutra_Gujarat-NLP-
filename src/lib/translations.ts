@@ -30,6 +30,7 @@ const translations = {
     get_your_crop_recommendation: 'Get Your Crop Recommendation',
     fill_out_form_prompt: 'Fill out the form on the left to get an AI-powered crop recommendation.',
     our_recommendation: 'Our Recommendation',
+    we_recommend_planting: 'We recommend planting',
     water_needed: 'Water Needed',
     liters_per_hectare: 'Liters per hectare',
     fertilizer: 'Fertilizer',
@@ -69,6 +70,7 @@ const translations = {
     alluvial: 'Alluvial',
     black: 'Black',
     desert: 'Desert',
+
     laterite: 'Laterite',
     red: 'Red',
     saline: 'Saline',
@@ -133,6 +135,7 @@ const translations = {
     get_your_crop_recommendation: 'તમારી પાકની ભલામણ મેળવો',
     fill_out_form_prompt: 'AI-સંચાલિત પાકની ભલામણ મેળવવા માટે ડાબી બાજુએ ફોર્મ ભરો.',
     our_recommendation: 'અમારી ભલામણ',
+    we_recommend_planting: 'અમે વાવેતર કરવાની ભલામણ કરીએ છીએ',
     water_needed: 'જરૂરી પાણી',
     liters_per_hectare: 'લિટર પ્રતિ હેક્ટર',
     fertilizer: 'ખાતર',

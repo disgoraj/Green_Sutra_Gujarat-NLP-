@@ -20,6 +20,7 @@ const CropRecommendationInputSchema = z.object({
   resources: z.string().describe('The resources available to the farmer.'),
   temperature: z.number().describe('The average temperature in the city.'),
   rainfall: z.string().describe('The amount of rainfall in the city (heavy, medium, or low).'),
+  language: z.string().describe('The language for the response (e.g., "en" for English, "gu" for Gujarati).'),
 });
 export type CropRecommendationInput = z.infer<typeof CropRecommendationInputSchema>;
 
@@ -48,9 +49,11 @@ const prompt = ai.definePrompt({
   name: 'cropRecommendationPrompt',
   input: {schema: CropRecommendationInputSchema},
   output: {schema: CropRecommendationOutputSchema},
-  prompt: `You are an expert agriculture advisor for farms in Gujurat, India.
+  prompt: `You are an expert agriculture advisor for farms in Gujarat, India.
 
   Based on the following information, recommend the most suitable crop for the next planting cycle. Provide the water needed, fertilizer recommendation, crop protection tips, limited resources tips, predicted disease and disease prevention tips in your answer.
+
+  The entire response, including all field values in the output JSON, must be in the specified language: {{{language}}}. For example, if the language is 'gu', all strings must be in Gujarati.
 
   City: {{{city}}}
   Soil Type: {{{soilType}}}
@@ -61,6 +64,7 @@ const prompt = ai.definePrompt({
   Resources: {{{resources}}}
   Temperature: {{{temperature}}}
   Rainfall: {{{rainfall}}}
+  Language: {{{language}}}
 
   Please provide your recommendation in the following JSON format:
   {

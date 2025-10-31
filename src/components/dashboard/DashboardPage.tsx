@@ -16,12 +16,13 @@ export default function DashboardPage() {
     const [recommendation, setRecommendation] = useState<CropRecommendationOutput | null>(null);
     const [isLoading, setIsLoading] = useState(false);
     const { toast } = useToast();
-    const { t } = useLanguage();
+    const { t, language } = useLanguage();
 
     const handleFormSubmit = async (formData: FormData) => {
         setIsLoading(true);
         setRecommendation(null);
         
+        formData.append('language', language);
         const result = await getCropRecommendationAction(formData);
 
         setIsLoading(false);
@@ -42,8 +43,8 @@ export default function DashboardPage() {
         } else if (result.data) {
             setRecommendation(result.data);
             toast({
-                title: "Success!",
-                description: `We recommend planting ${result.data.recommendedCrop}.`,
+                title: t('our_recommendation'),
+                description: `${t('we_recommend_planting')} ${result.data.recommendedCrop}.`,
                 className: 'bg-primary text-primary-foreground'
             });
         }
