@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import type { CropRecommendationOutput } from '@/ai/flows/crop-recommendation-engine';
 import { getCropRecommendationAction } from '@/app/actions';
 import { useToast } from '@/hooks/use-toast';
@@ -17,6 +17,11 @@ export default function DashboardPage() {
     const [isLoading, setIsLoading] = useState(false);
     const { toast } = useToast();
     const { t, language } = useLanguage();
+
+    useEffect(() => {
+        // Clear the recommendation when the language changes
+        setRecommendation(null);
+    }, [language]);
 
     const handleFormSubmit = async (formData: FormData) => {
         setIsLoading(true);
