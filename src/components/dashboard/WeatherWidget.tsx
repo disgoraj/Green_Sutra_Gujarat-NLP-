@@ -33,7 +33,7 @@ export default function WeatherWidget() {
         }
     }, [isMounted]);
 
-    const WeatherIcon = weather ? weatherIcons[weather] : Sun;
+    const WeatherIcon = weather ? weatherIcons[weather] : null;
 
     return (
         <Card>
@@ -41,7 +41,7 @@ export default function WeatherWidget() {
                 <CardTitle>Current Weather</CardTitle>
             </CardHeader>
             <CardContent className="flex items-center justify-between">
-                {temp !== null && weather !== null ? (
+                {isMounted && temp !== null && weather !== null && WeatherIcon ? (
                     <div className="flex items-center gap-4">
                         <WeatherIcon className="h-12 w-12 text-yellow-400" />
                         <div>
