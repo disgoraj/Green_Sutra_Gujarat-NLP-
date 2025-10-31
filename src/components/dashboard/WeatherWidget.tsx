@@ -33,6 +33,25 @@ export default function WeatherWidget() {
         }
     }, [isMounted]);
 
+    if (!isMounted) {
+        return (
+            <Card>
+                <CardHeader>
+                    <CardTitle>Current Weather</CardTitle>
+                </CardHeader>
+                <CardContent className="flex items-center justify-between">
+                    <div className="flex items-center gap-4">
+                        <Skeleton className="h-12 w-12 rounded-full" />
+                        <div className="space-y-2">
+                            <Skeleton className="h-8 w-16" />
+                            <Skeleton className="h-4 w-24" />
+                        </div>
+                    </div>
+                </CardContent>
+            </Card>
+        );
+    }
+
     const WeatherIcon = weather ? weatherIcons[weather] : null;
 
     return (
@@ -41,7 +60,7 @@ export default function WeatherWidget() {
                 <CardTitle>Current Weather</CardTitle>
             </CardHeader>
             <CardContent className="flex items-center justify-between">
-                {isMounted && temp !== null && weather !== null && WeatherIcon ? (
+                {temp !== null && weather !== null && WeatherIcon ? (
                     <div className="flex items-center gap-4">
                         <WeatherIcon className="h-12 w-12 text-yellow-400" />
                         <div>
