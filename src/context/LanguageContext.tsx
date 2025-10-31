@@ -16,8 +16,10 @@ const LanguageContext = createContext<LanguageContextType | undefined>(undefined
 
 export const LanguageProvider = ({ children }: { children: React.ReactNode }) => {
   const [language, setLanguageState] = useState<Language>('en');
+  const [isMounted, setIsMounted] = useState(false);
 
   useEffect(() => {
+    setIsMounted(true);
     const storedLanguage = localStorage.getItem('language') as Language;
     if (storedLanguage && (storedLanguage === 'en' || storedLanguage === 'gu')) {
       setLanguageState(storedLanguage);
@@ -30,13 +32,14 @@ export const LanguageProvider = ({ children }: { children: React.ReactNode }) =>
   };
 
   const t = useCallback((key: string): string => {
-    // During hydration, language is 'en', so it will match the server.
-    // After hydration, it will re-render if the language changes.
     return translations[language]?.[key] || key;
   }, [language]);
 
-
   const value = { language, setLanguage, t };
+  
+  if (!isMounted) {
+    return null;
+  }
 
   return (
     <LanguageContext.Provider value={value}>
