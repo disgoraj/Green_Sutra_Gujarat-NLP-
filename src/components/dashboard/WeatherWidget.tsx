@@ -1,0 +1,57 @@
+"use client";
+
+import { useState, useEffect } from 'react';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Sun, Cloud, CloudRain, CloudSun } from 'lucide-react';
+import { Skeleton } from '../ui/skeleton';
+
+const weatherIcons = {
+    'Sunny': Sun,
+    'Partly Cloudy': CloudSun,
+    'Cloudy': Cloud,
+    'Rainy': CloudRain,
+};
+
+type WeatherType = keyof typeof weatherIcons;
+
+export default function WeatherWidget() {
+    const [temp, setTemp] = useState<number | null>(null);
+    const [weather, setWeather] = useState<WeatherType | null>(null);
+
+    useEffect(() => {
+        // Mock weather data as we don't have a real API.
+        // This will run only on the client to avoid hydration errors.
+        setTemp(Math.floor(Math.random() * 15) + 20); // Random temp between 20 and 35
+        const weathers: WeatherType[] = ['Sunny', 'Partly Cloudy', 'Cloudy', 'Rainy'];
+        setWeather(weathers[Math.floor(Math.random() * weathers.length)]);
+    }, []);
+
+    const WeatherIcon = weather ? weatherIcons[weather] : Sun;
+
+    return (
+        <Card>
+            <CardHeader>
+                <CardTitle>Current Weather</CardTitle>
+            </CardHeader>
+            <CardContent className="flex items-center justify-between">
+                {temp !== null && weather !== null ? (
+                    <div className="flex items-center gap-4">
+                        <WeatherIcon className="h-12 w-12 text-yellow-400" />
+                        <div>
+                            <p className="text-4xl font-bold">{temp}°C</p>
+                            <p className="text-muted-foreground">{weather}</p>
+                        </div>
+                    </div>
+                ) : (
+                    <div className="flex items-center gap-4">
+                        <Skeleton className="h-12 w-12 rounded-full" />
+                        <div className="space-y-2">
+                            <Skeleton className="h-8 w-16" />
+                            <Skeleton className="h-4 w-24" />
+                        </div>
+                    </div>
+                )}
+            </CardContent>
+        </Card>
+    );
+}
